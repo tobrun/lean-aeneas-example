@@ -39,3 +39,8 @@ fi
 # Aeneas' Lean library builds on Mathlib. Fetch the modules it imports, already compiled.
 grep -rhoE '^(public |meta |private )*import (all )?Mathlib[A-Za-z0-9_.]*' .aeneas/backends/lean --include='*.lean' \
   | awk '{print $NF}' | sort -u | xargs lake exe cache get
+
+# The stable Rust that builds the program, and the nightly that Charon reads it with. Installing them
+# here keeps the parallel jobs of `make verify` from installing the same toolchain at once.
+rustup toolchain install
+.aeneas/charon print-sysroot
