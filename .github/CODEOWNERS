@@ -1,0 +1,18 @@
+# The approved types and rules, the gate that enforces them, and the pipeline
+# that runs the gate are human-owned. Combined with a branch protection rule
+# that requires code owner review, no agent can merge a change to these files.
+/src/lib.rs                @tobrun
+/src/approved.rs           @tobrun
+/lean/Checkout/Spec.lean   @tobrun
+/lean/Checkout/Gate.lean   @tobrun
+/Cargo.toml                @tobrun
+/Cargo.lock                @tobrun
+/lakefile.toml             @tobrun
+/lake-manifest.json        @tobrun
+/lean-toolchain            @tobrun
+/rust-toolchain.toml       @tobrun
+/build.rs                  @tobrun
+/.cargo/                   @tobrun
+/Makefile                  @tobrun
+/scripts/                  @tobrun
+/.github/                  @tobrun

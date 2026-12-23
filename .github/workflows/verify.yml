@@ -1,0 +1,43 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-guard:
+    name: Human-owned spec is unchanged
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check protected paths
+        if: "!contains(github.event.pull_request.labels.*.name, 'spec-change-approved')"
+        run: scripts/check_protected_paths.sh "origin/${{ github.base_ref }}"
+
+  verify:
+    name: Proofs and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Install Aeneas and the compiled Mathlib
+        run: make toolchain
+      - name: Proofs, gate, lint, example tests and comparison with Lean
+        run: make verify
+      - name: The committed translation is up to date
+        run: git diff --exit-code lean/Translated
+      - name: The rejected first attempt is still rejected
+        run: make demo-failure

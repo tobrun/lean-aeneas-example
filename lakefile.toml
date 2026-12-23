@@ -1,0 +1,19 @@
+name = "checkout"
+version = "0.1.0"
+defaultTargets = ["Checkout"]
+
+# Aeneas' model of Rust, installed by scripts/toolchain.sh.
+[[require]]
+name = "aeneas"
+path = ".aeneas/backends/lean"
+
+# The translated Rust code.
+[[lean_lib]]
+name = "Translated"
+srcDir = "lean"
+globs = ["Translated.+"]
+
+# The spec, the proofs and the gate.
+[[lean_lib]]
+name = "Checkout"
+srcDir = "lean"

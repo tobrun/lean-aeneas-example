@@ -1,0 +1,21 @@
+[package]
+name = "checkout"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Coupon stacking at checkout, proven against a human-approved Lean specification with Aeneas"
+
+[[bin]]
+name = "pricing"
+path = "src/main.rs"
+
+# The proof rules overflow out. This keeps release builds on the semantics that were proven.
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
