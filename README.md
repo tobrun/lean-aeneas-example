@@ -94,7 +94,7 @@ Aeneas turns the body of that loop into this:
 ```
 
 `requested + i1` is Rust's `+`: it fails on overflow, so the proof has to rule overflow out.
-With an `i64` for the sum, that proof no longer goes through.
+With an `i64` for the sum, Lean is left with the goal `↑sum + ↑i ≤ I64.max`, which enough extreme coupons would break.
 
 ## Step 3: the agent proves
 
